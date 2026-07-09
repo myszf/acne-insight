@@ -1,0 +1,230 @@
+{
+  "timestamp_utc": "2026-05-23T17:32:11.170073+00:00",
+  "removed_test_root_files": [],
+  "splits": {
+    "train": {
+      "csv_rows": 2768,
+      "disk_files": 3066,
+      "csv_class_counts": {
+        "Blackheads": 735,
+        "Cyst": 635,
+        "Papules": 621,
+        "Pustules": 584,
+        "Whiteheads": 193
+      },
+      "disk_class_counts": {
+        "Blackheads": 735,
+        "Cyst": 645,
+        "Papules": 621,
+        "Pustules": 584,
+        "Whiteheads": 481
+      },
+      "missing_in_folder_count": 104,
+      "extra_on_disk_count": 402,
+      "missing_in_folder_examples": [
+        "white_head_-1-_jpg.rf.16feebf714be47b1c7b37ef2d26207f3.jpg",
+        "white_head_-1-_jpg.rf.31ec7e7590f6bde9c2cd01f3e6527faf.jpg",
+        "white_head_-1-_jpg.rf.4129fd7b6453289b08c4f025c14333a2.jpg",
+        "white_head_-1-_jpg.rf.792df4e2389c188ffc10b4489cc6efc8.jpg",
+        "white_head_-1-_jpg.rf.82b0ea5b03975d82c27a3f504289db71.jpg",
+        "white_head_-1-_jpg.rf.a8df374a2b11acdf3f1fe85b3745de2a.jpg",
+        "white_head_-1-_jpg.rf.cbc0034bf1f5dc9c77a8aa3301bea988.jpg",
+        "white_head_-1-_jpg.rf.df6c6ec7918f22ecd3d80f43af7514fd.jpg",
+        "white_head_-1-_png_jpg.rf.12598fa6f50e5b6c4d74e28bd328366c.jpg",
+        "white_head_-1-_png_jpg.rf.378c3f5d184987b1a4b507a21f74d472.jpg",
+        "white_head_-1-_png_jpg.rf.504ea5c35c33a68085b54ba5fc3d1da2.jpg",
+        "white_head_-10-_jpg.rf.00598058206889ee39c9c994fe0739e1.jpg",
+        "white_head_-10-_jpg.rf.3d574033fa808d409ed275b31f522c8a.jpg",
+        "white_head_-10-_jpg.rf.46b642aa2dcbeb7990ee6a0fb88a028e.jpg",
+        "white_head_-10-_jpg.rf.4ba9a3fb31dc709b7071a7d92b853a37.jpg",
+        "white_head_-10-_jpg.rf.4f75d44da6ef32bcbbdbf28c7c371c2d.jpg",
+        "white_head_-10-_jpg.rf.567824d1dd4f0f9db1a6c4e2750cb07d.jpg",
+        "white_head_-10-_jpg.rf.a110845f9945cebb517bd500bd63df99.jpg",
+        "white_head_-10-_jpg.rf.a18d85d5d50b49e55ced235a24a5e917.jpg",
+        "white_head_-10-_jpg.rf.a75867600435d8eb444349b61e56aa81.jpg"
+      ],
+      "extra_on_disk_examples": [
+        "01F3MMWKNWBBNABH0WT02E97TA_jpeg.rf.6379c4aee0eb746729048421d7ca0b91.jpg",
+        "01F3MMWSAGG0C6JYE1NYSM6GM4_jpeg.rf.895ab560dcce76d94f55db0f04000c4e.jpg",
+        "01F3MMWSAGG0C6JYE1NYSM6GM4_jpeg.rf.d506ac333b2fc9f73a18f33db2e9c607.jpg",
+        "01F3MMX07Y51CVWR7YR2B4VS7X_jpeg.rf.654e2d6b5bac13be36c1a290feb9c869.jpg",
+        "01F3MMX07Y51CVWR7YR2B4VS7X_jpeg.rf.848817a2c3a6b7295f5555f6f0c59e75.jpg",
+        "01F3MMX07Y51CVWR7YR2B4VS7X_jpeg.rf.c958fa6a781242900884f084e8cefd2e.jpg",
+        "01F3MMX5E8RJ4MT0GKD045XMFH_jpeg.rf.0357b4e8d73dd11f9e990a299948c994.jpg",
+        "01F3MMX85MKKVDR2PMR3S2F4B6_jpeg.rf.43a350c69a26c4308fec2be1813713f1.jpg",
+        "01F3MMX85MKKVDR2PMR3S2F4B6_jpeg.rf.a7d0df73e63dfdef2738728f7422b5b3.jpg",
+        "01F3MMXHDK6SC93PVPSB2MFG62_jpeg.rf.37537ff32163d22bf7dc317c016499c6.jpg",
+        "01F3MMXHDK6SC93PVPSB2MFG62_jpeg.rf.496c9effec53ca92ee88032f967e5af0.jpg",
+        "01F3MMXHDK6SC93PVPSB2MFG62_jpeg.rf.bc258ed2200860196bb9ba1e994f7978.jpg",
+        "01F3MMXHDK6SC93PVPSB2MFG62_jpeg.rf.f275ac40b315561abd833c2e3be828ce.jpg",
+        "01F3MMXZNGTYR6W8XWY0NEBP3Y_jpeg.rf.7482cfb645c110b514092da1dbec872d.jpg",
+        "01F3MMYTGRCX234SFQH105TM1Y_jpeg.rf.16d4ec1e2a458184f6085e970a1f7c69.jpg",
+        "01F3MMYTGRCX234SFQH105TM1Y_jpeg.rf.4d480ec1189f94fb8e5c3315b7d27767.jpg",
+        "30_jpg.rf.54a06b703833500df61dd383bf3a4d52.jpg",
+        "30_jpg.rf.6d9a175866b57ee12d35d536f30d4056.jpg",
+        "30_jpg.rf.accb60a3940a7f30ccb7116da9e32315.jpg",
+        "a3_jpg.rf.26f62190e632ddd07751988aa4351772.jpg"
+      ],
+      "invalid_csv_rows_count": 0,
+      "invalid_csv_rows_examples": [],
+      "unexpected_root_files": [],
+      "non_image_files_in_class_dirs": [],
+      "missing_class_dirs": []
+    },
+    "valid": {
+      "csv_rows": 921,
+      "disk_files": 928,
+      "csv_class_counts": {
+        "Blackheads": 240,
+        "Cyst": 206,
+        "Papules": 209,
+        "Pustules": 217,
+        "Whiteheads": 49
+      },
+      "disk_class_counts": {
+        "Blackheads": 240,
+        "Cyst": 206,
+        "Papules": 209,
+        "Pustules": 217,
+        "Whiteheads": 56
+      },
+      "missing_in_folder_count": 0,
+      "extra_on_disk_count": 7,
+      "missing_in_folder_examples": [],
+      "extra_on_disk_examples": [
+        "Whiteheads On Nose_ 5 Prevention Tips & Treatment Options (1) - Copy.jpg",
+        "whiteheads gg (26).jpg",
+        "whiteheads gg (30).jpg",
+        "whiteheads gg (34).jpg",
+        "whiteheads gg (55).jpg",
+        "whiteheads gg (68).jpg",
+        "whiteheads gg (70).jpg"
+      ],
+      "invalid_csv_rows_count": 0,
+      "invalid_csv_rows_examples": [],
+      "unexpected_root_files": [],
+      "non_image_files_in_class_dirs": [],
+      "missing_class_dirs": []
+    },
+    "test": {
+      "csv_rows": 918,
+      "disk_files": 927,
+      "csv_class_counts": {
+        "Blackheads": 265,
+        "Cyst": 189,
+        "Papules": 202,
+        "Pustules": 205,
+        "Whiteheads": 57
+      },
+      "disk_class_counts": {
+        "Blackheads": 265,
+        "Cyst": 189,
+        "Papules": 202,
+        "Pustules": 205,
+        "Whiteheads": 66
+      },
+      "missing_in_folder_count": 0,
+      "extra_on_disk_count": 9,
+      "missing_in_folder_examples": [],
+      "extra_on_disk_examples": [
+        "whiteheads gg (26).jpg",
+        "whiteheads gg (30).jpg",
+        "whiteheads gg (34).jpg",
+        "whiteheads gg (55).jpg",
+        "whiteheads gg (59).jpg",
+        "whiteheads gg (67).jpg",
+        "whiteheads gg (68).jpg",
+        "whiteheads gg (69).jpg",
+        "whiteheads gg (70).jpg"
+      ],
+      "invalid_csv_rows_count": 0,
+      "invalid_csv_rows_examples": [],
+      "unexpected_root_files": [],
+      "non_image_files_in_class_dirs": [],
+      "missing_class_dirs": []
+    }
+  },
+  "leakage": {
+    "train_vs_valid": {
+      "exact_filename_overlap_count": 0,
+      "exact_filename_overlap_examples": [],
+      "base_identifier_overlap_count": 182,
+      "base_identifier_overlap_examples": [
+        "Acne-cyst-1-150x150_jpg",
+        "Papule11_JPG_jpg",
+        "Papule14_JPG_jpg",
+        "Papule16_JPG_jpg",
+        "Papule18_JPG_jpg",
+        "Papule2_JPG_jpg",
+        "Papule5_JPG_jpg",
+        "Papule9_JPG_jpg",
+        "Papule_JPG_jpg",
+        "Pustule-11-_jpg",
+        "Pustule-13-_jpg",
+        "Pustule-14-_jpg",
+        "Pustule-16-_JPG_jpg",
+        "Pustule-17-_JPG_jpg",
+        "Pustule-18-_JPG_jpg",
+        "Pustule-19-_JPG_jpg",
+        "Pustule-2-_jpg",
+        "Pustule-20-_JPG_jpg",
+        "Pustule-21-_JPG_jpg",
+        "Pustule-23-_JPG_jpg"
+      ]
+    },
+    "train_vs_test": {
+      "exact_filename_overlap_count": 0,
+      "exact_filename_overlap_examples": [],
+      "base_identifier_overlap_count": 189,
+      "base_identifier_overlap_examples": [
+        "Acne-cyst-1-150x150_jpg",
+        "Papule10_JPG_jpg",
+        "Papule11_JPG_jpg",
+        "Papule12_JPG_jpg",
+        "Papule13_JPG_jpg",
+        "Papule14_JPG_jpg",
+        "Papule15_JPG_jpg",
+        "Papule16_JPG_jpg",
+        "Papule17_JPG_jpg",
+        "Papule18_JPG_jpg",
+        "Papule2_JPG_jpg",
+        "Papule4_JPG_jpg",
+        "Papule5_JPG_jpg",
+        "Papule6_JPG_jpg",
+        "Papule8_JPG_jpg",
+        "Pustule-10-_jpg",
+        "Pustule-13-_jpg",
+        "Pustule-14-_jpg",
+        "Pustule-16-_JPG_jpg",
+        "Pustule-19-_JPG_jpg"
+      ]
+    },
+    "valid_vs_test": {
+      "exact_filename_overlap_count": 0,
+      "exact_filename_overlap_examples": [],
+      "base_identifier_overlap_count": 165,
+      "base_identifier_overlap_examples": [
+        "Acne-cyst-1-150x150_jpg",
+        "Papule11_JPG_jpg",
+        "Papule14_JPG_jpg",
+        "Papule16_JPG_jpg",
+        "Papule18_JPG_jpg",
+        "Papule19_JPG_jpg",
+        "Papule2_JPG_jpg",
+        "Papule5_JPG_jpg",
+        "Papule7_JPG_jpg",
+        "Pustule-13-_jpg",
+        "Pustule-14-_jpg",
+        "Pustule-16-_JPG_jpg",
+        "Pustule-19-_JPG_jpg",
+        "Pustule-2-_jpg",
+        "Pustule-20-_JPG_jpg",
+        "Pustule-21-_JPG_jpg",
+        "Pustule-23-_JPG_jpg",
+        "Pustule-25-_JPG_jpg",
+        "Pustule-27-_jpg",
+        "Pustule-28-_jpg"
+      ]
+    }
+  }
+}

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Acne Insight — Sistem deteksi jenis jerawat berbasis AI EfficientNet. Analisis instan dengan rekomendasi perawatan kulit yang dipersonalisasi." />
+  <title>Acne Insight — AI-Powered Acne Detection</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("acne-insight-theme");
+        var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : prefersLight ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (_error) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.style.colorScheme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🔬</text></svg>" />
+</head>
+<body>
+
+  <!-- ═══ Navbar ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </div>
+        Acne Insight
+      </a>
+      <div class="nav-actions">
+        <ul class="nav-links" id="navMenu">
+          <li><a href="#beranda" class="active">Beranda</a></li>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#model">Model AI</a></li>
+          <li><a href="#jenis">Jenis Jerawat</a></li>
+          <li><a href="#deteksi" class="nav-cta">Mulai Deteksi</a></li>
+        </ul>
+        <a href="/login" class="admin-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M6 20c1.5-3 4-5 6-5s4.5 2 6 5"/>
+          </svg>
+        </a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode terang" title="Ganti tema">
+          <span class="theme-icon sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </span>
+          <span class="theme-icon moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ Hero Section ═══ -->
+  <section class="hero-section" id="beranda">
+    <div class="hero-bg-orb"></div>
+    <div class="hero-bg-orb"></div>
+    <div class="hero-bg-orb"></div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse"></span>
+          AI-Powered Analysis
+        </div>
+
+        <h1 class="hero-title">
+          Deteksi Jerawat<br/>
+          dengan <span class="gradient-text">Kecerdasan Buatan</span>
+        </h1>
+
+        <p class="hero-description">
+          Acne Insight menggunakan model deep learning EfficientNet untuk menganalisis jenis jerawat secara instan dan memberikan rekomendasi perawatan yang dipersonalisasi berdasarkan kondisi kulit Anda.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#deteksi" class="btn-primary" id="heroDetectBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Mulai Deteksi
+          </a>
+          <a href="#model" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Pelajari Model
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-value">90,08%</span>
+            <span class="hero-stat-label">Akurasi Model</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">4.921</span>
+            <span class="hero-stat-label">Data Pelatihan</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">5</span>
+            <span class="hero-stat-label">Jenis Jerawat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-container">
+          <img src="{{ url_for('static', filename='images/hero.png') }}" alt="AI Skin Analysis Visualization" />
+        </div>
+        <div class="hero-floating-card">
+          <div class="hero-floating-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          </div>
+          <div class="hero-floating-text">
+            <h4>Analisis Instan</h4>
+            <p>Hasil dalam hitungan detik</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Features Section ═══ -->
+  <section class="section" id="fitur">
+    <div class="section-header">
+      <div class="section-badge coral">Keunggulan</div>
+      <h2 class="section-title">Mengapa Memilih Acne Insight?</h2>
+      <p class="section-subtitle">Platform analisis kulit berbasis AI yang dirancang untuk memberikan pengalaman diagnosis awal yang akurat dan rekomendasi perawatan yang personal.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon coral">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F97066" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="feature-title">Computer Vision AI</h3>
+        <p class="feature-desc">Menggunakan arsitektur EfficientNetB1 yang dioptimalkan untuk analisis gambar dermatologis dengan tingkat akurasi tinggi.</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon teal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="feature-title">Hasil Instan</h3>
+        <p class="feature-desc">Proses analisis selesai dalam hitungan detik. Cukup unggah foto, dan sistem akan langsung memberikan hasil prediksi.</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <h3 class="feature-title">Rekomendasi Personal</h3>
+        <p class="feature-desc">Setiap jenis jerawat disertai panduan perawatan spesifik, bahan aktif yang direkomendasikan, dan catatan medis.</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h3 class="feature-title">Privasi Terjaga</h3>
+        <p class="feature-desc">Foto yang diunggah tidak disimpan di server. Analisis dilakukan secara real-time tanpa menyimpan data pribadi Anda.</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0022 16z"/><path d="M7.5 4.21l4.5 2.6 4.5-2.6M7.5 19.79V14.6L3 12M21 12l-4.5 2.6v5.19"/></svg>
+        </div>
+        <h3 class="feature-title">Multi-Format</h3>
+        <p class="feature-desc">Mendukung berbagai format gambar termasuk JPG, PNG, WebP, BMP, TIFF, dan JFIF dengan ukuran maksimum 10MB.</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon pink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg>
+        </div>
+        <h3 class="feature-title">Top-3 Prediksi</h3>
+        <p class="feature-desc">Tidak hanya satu prediksi, sistem menampilkan tiga kemungkinan tertinggi beserta tingkat keyakinan masing-masing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Model Section ═══ -->
+  <section class="section model-section" id="model">
+    <div class="section-header">
+      <div class="section-badge teal">Teknologi</div>
+      <h2 class="section-title">Model Deep Learning Kami</h2>
+      <p class="section-subtitle">Dibangun di atas arsitektur EfficientNet yang telah terbukti dalam berbagai kompetisi computer vision dunia.</p>
+    </div>
+
+    <div class="model-grid">
+      <div class="model-visual animate-on-scroll">
+        <img class="model-image" src="{{ url_for('static', filename='images/ai-model.png') }}" alt="AI Neural Network Visualization" />
+      </div>
+
+      <div class="model-specs">
+
+        <!-- CNN -->
+        <div class="model-spec-card animate-on-scroll">
+          <div class="model-spec-icon coral">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F97066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v15A2.5 2.5 0 0 0 9.5 22h5a2.5 2.5 0 0 0 2.5-2.5v-15A2.5 2.5 0 0 0 14.5 2z"/>
+              <path d="M12 18h.01"/>
+            </svg>
+          </div>
+
+          <div class="model-spec-content">
+            <h4>Convolutional Neural Network (CNN)</h4>
+            <p>
+              Metode deep learning yang digunakan untuk mengenali dan
+              mengklasifikasikan citra jerawat secara otomatis melalui
+              proses ekstraksi fitur pada gambar kulit.
+            </p>
+          </div>
+        </div>
+
+        <!-- EfficientNet -->
+        <div class="model-spec-card animate-on-scroll">
+          <div class="model-spec-icon teal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </div>
+
+          <div class="model-spec-content">
+            <h4>EfficientNetB1</h4>
+            <p>
+              Arsitektur deep learning berbasis CNN dari Google Brain
+              yang mengoptimalkan keseimbangan antara akurasi dan
+              efisiensi komputasi dalam klasifikasi citra.
+            </p>
+          </div>
+        </div>
+
+        <!-- Transfer Learning -->
+        <div class="model-spec-card animate-on-scroll">
+          <div class="model-spec-icon purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h18"/>
+              <path d="M15 6l6 6-6 6"/>
+            </svg>
+          </div>
+
+          <div class="model-spec-content">
+            <h4>Transfer Learning</h4>
+            <p>
+              Teknik pelatihan model dengan memanfaatkan pre-trained
+              model dari ImageNet untuk mempercepat proses training
+              dan meningkatkan kemampuan klasifikasi citra jerawat.
+            </p>
+          </div>
+        </div>
+
+        <!-- Image Preprocessing -->
+        <div class="model-spec-card animate-on-scroll">
+          <div class="model-spec-icon coral">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F97066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="9" cy="9" r="2"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+
+          <div class="model-spec-content">
+            <h4>Image Preprocessing</h4>
+            <p>
+              Tahap pengolahan citra sebelum proses pelatihan dan
+              prediksi, meliputi resize gambar, normalisasi, dan
+              augmentasi untuk meningkatkan kualitas data input model.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Acne Types Section ═══ -->
+  <section class="section" id="jenis">
+    <div class="section-header">
+      <div class="section-badge purple">Klasifikasi</div>
+      <h2 class="section-title">5 Jenis Jerawat yang Dideteksi</h2>
+      <p class="section-subtitle">Sistem kami mampu mengklasifikasikan jerawat ke dalam lima jenis utama, meliputi jerawat non-inflamasi hingga inflamasi berat.</p>
+    </div>
+
+    <div class="acne-types-grid">
+      <div class="acne-type-card animate-on-scroll">
+        <span class="acne-type-emoji">⚫</span>
+        <h3 class="acne-type-name">Blackheads</h3>
+        <p class="acne-type-desc">Komedo terbuka yang teroksidasi di permukaan kulit. Biasanya non-inflamasi dan umum terjadi di zona T.</p>
+      </div>
+
+      <div class="acne-type-card animate-on-scroll">
+        <span class="acne-type-emoji">⚪</span>
+        <h3 class="acne-type-name">Whiteheads</h3>
+        <p class="acne-type-desc">Komedo tertutup oleh lapisan kulit. Muncul sebagai benjolan kecil berwarna putih atau kulit di permukaan.</p>
+      </div>
+
+      <div class="acne-type-card animate-on-scroll">
+        <span class="acne-type-emoji">🔴</span>
+        <h3 class="acne-type-name">Papules</h3>
+        <p class="acne-type-desc">Benjolan merah kecil yang meradang. Terasa keras saat disentuh dan merupakan tanda awal inflamasi aktif.</p>
+      </div>
+
+      <div class="acne-type-card animate-on-scroll">
+        <span class="acne-type-emoji">🟡</span>
+        <h3 class="acne-type-name">Pustules</h3>
+        <p class="acne-type-desc">Jerawat bernanah dengan ujung putih atau kuning. Terjadi ketika infeksi bakteri berkembang dalam folikel.</p>
+      </div>
+
+      <div class="acne-type-card animate-on-scroll">
+        <span class="acne-type-emoji">🟣</span>
+        <h3 class="acne-type-name">Cyst</h3>
+        <p class="acne-type-desc">Jerawat kistik, bentuk paling berat. Nodul besar berisi nanah yang berisiko meninggalkan bekas permanen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Detection Section ═══ -->
+  <section class="section detect-section" id="deteksi">
+    <div class="section-header">
+      <div class="section-badge coral">Analisis</div>
+      <h2 class="section-title">Deteksi Jenis Jerawat Anda</h2>
+      <p class="section-subtitle">Unggah foto area kulit yang berjerawat, dan biarkan AI kami menganalisis serta memberikan rekomendasi perawatan.</p>
+    </div>
+
+    <div class="detect-container">
+      <!-- Upload Card -->
+      <div class="detect-upload-card">
+        <h2>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align: -3px; margin-right: 8px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Unggah Foto
+        </h2>
+
+        <div class="upload-zone" id="dropZone">
+          <input id="imageInput" type="file" accept="image/*" hidden />
+          <div class="upload-zone-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97066" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Tarik & Lepas Foto di Sini</h3>
+          <p>atau klik untuk memilih file dari perangkat</p>
+          <p class="format-info">JPG, PNG, WebP, BMP, TIFF • Maks 10MB</p>
+        </div>
+
+        <div class="preview-area" id="previewWrap">
+          <img id="previewImage" alt="Preview gambar yang diunggah" />
+          <div class="preview-overlay">
+            <span class="preview-file-name" id="fileName">gambar.jpg</span>
+            <button class="btn-change" id="changeImageBtn">Ganti Foto</button>
+          </div>
+        </div>
+
+        <button class="btn-analyze" id="analyzeButton" disabled>
+          <span class="btn-text">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+            Deteksi Sekarang
+          </span>
+          <span class="spinner"></span>
+        </button>
+
+        <div class="status-bar" id="statusText"></div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="detect-result-card" id="resultCard">
+        <!-- Empty State -->
+        <div class="result-empty-state" id="resultEmptyState">
+          <div class="result-empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+          </div>
+          <h3>Belum Ada Hasil</h3>
+          <p>Unggah foto dan klik "Deteksi Sekarang" untuk melihat hasil analisis di sini.</p>
+        </div>
+
+        <!-- Filled State (hidden initially) -->
+        <div id="resultContent" style="display:none;">
+          <div class="result-header">
+            <h2>Hasil Analisis</h2>
+            <span class="result-model-badge" id="modelStatus">
+              <span class="dot"></span>
+              EfficientNet Aktif
+            </span>
+          </div>
+
+          <div class="result-main">
+            <div class="result-main-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            </div>
+            <div class="result-main-info">
+              <h3 id="predictedClass">-</h3>
+              <p id="confidenceLabel">Tingkat Keyakinan</p>
+              <div class="confidence-bar-wrap">
+                <div class="confidence-bar">
+                  <div class="confidence-bar-fill" id="confidenceBar"></div>
+                </div>
+                <span class="confidence-value" id="confidenceText">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="top-predictions">
+            <h4>Top 3 Prediksi</h4>
+            <ul class="predictions-list" id="topPredictions"></ul>
+          </div>
+
+          <div class="recommendation-section">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+              Rekomendasi Perawatan
+            </h3>
+
+            <div class="rec-grid">
+              <div class="rec-item">
+                <h4>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                  Fokus Perawatan
+                </h4>
+                <p id="recFocus">-</p>
+              </div>
+
+              <div class="rec-item">
+                <h4>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  Langkah Perawatan
+                </h4>
+                <ul id="recSteps"></ul>
+              </div>
+
+              <div class="rec-item">
+                <h4>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                  Bahan Aktif
+                </h4>
+                <div class="rec-ingredients" id="recIngredients"></div>
+              </div>
+
+              <div class="rec-item rec-doctor-note">
+                <h4>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  Catatan Medis
+                </h4>
+                <p id="recDoctorNote">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer">
+    <p>&copy; 2026 Acne Insight — Dibangun dengan EfficientNetB1 &amp; TensorFlow. Hasil analisis bersifat edukatif, bukan pengganti konsultasi medis profesional.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

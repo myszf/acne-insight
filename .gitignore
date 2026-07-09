@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+.env
+
+# Upload Folder (isi folder saja)
+uploads/*
+!uploads/.gitkeep
+
+# Dataset
+AcneDataset5/
+
+# SQLite Browser
+*.sqbpro
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

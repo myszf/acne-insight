@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | Acne Insight</title>
+
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🔬</text></svg>" />
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#88503c",
+                        "primary-container": "#ffdbcf",
+                        "secondary": "#006a64",
+                        "secondary-container": "#78f6ed",
+                        "accent-coral": "#ffb59c",
+                        "accent-teal": "#59dad1",
+                        "background": "#f8f9fa",
+                        "surface": "#ffffff",
+                        "surface-variant": "#f1f3f4",
+                        "on-surface": "#1a1c20",
+                        "on-surface-variant": "#44474e",
+                        "outline": "#74777f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "card-gap": "24px",
+                        "section-margin": "80px",
+                        "unit": "8px",
+                        "container-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Montserrat", "sans-serif"],
+                        "headline-md": ["Montserrat", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background:
+                radial-gradient(circle at top left,
+                    rgba(255, 219, 207, 0.18) 0%,
+                    transparent 30%),
+
+                radial-gradient(circle at bottom right,
+                    rgba(89, 218, 209, 0.10) 0%,
+                    transparent 35%),
+
+                linear-gradient(
+                    180deg,
+                    #ffffff 0%,
+                    #f8fafc 45%,
+                    #f1f5f9 100%
+                );
+
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            border-radius: 2rem;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg,#F97066,#FB923C);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(249,112,102,.25);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen font-body-md text-on-surface p-gutter">
+<main class="w-full max-w-md animate-in fade-in duration-700">
+<!-- Branding Section -->
+<div class="mb-6 text-center">
+<div class="flex flex-col items-center mb-6">
+
+    <div class="logo-icon mb-4">
+        <svg width="26" height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v2"/>
+            <path d="M12 21v2"/>
+            <path d="M4.22 4.22l1.42 1.42"/>
+            <path d="M18.36 18.36l1.42 1.42"/>
+            <path d="M1 12h2"/>
+            <path d="M21 12h2"/>
+            <path d="M4.22 19.78l1.42-1.42"/>
+            <path d="M18.36 5.64l1.42-1.42"/>
+
+        </svg>
+    </div>
+
+    <h1 class="font-display-lg text-5xl font-bold text-on-surface">
+        Acne Insight
+    </h1>
+
+</div>
+
+<div
+class="inline-flex items-center px-4 py-1 rounded-full
+bg-[#F97066]/10 text-[#F97066]
+text-xs font-semibold mb-3">
+
+    Admin Access
+
+</div>
+
+<p class="text-on-surface/70 max-w-sm mx-auto">
+    Masuk untuk mengakses dashboard monitoring model dan hasil klasifikasi jerawat.
+</p>
+</div>
+
+<!-- Login Card -->
+<div class="glass-card w-full p-10 rounded-xl relative overflow-hidden">
+<form action="#" class="space-y-6" method="POST">
+<div class="space-y-5">
+<div class="relative">
+<label class="block text-sm font-semibold text-on-surface-variant mb-2 ml-1">Username</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-[#F97066] transition-colors" data-icon="person">person</span>
+<input class="w-full bg-white/50 border border-black/5 rounded-2xl py-4 pl-12 pr-6 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-[#F97066]/20
+focus:border-[#F97066]/40 focus:bg-white transition-all outline-none" name="username" placeholder="Enter your ID" required="" type="text"/>
+</div>
+</div>
+<div class="relative">
+<label class="block text-sm font-semibold text-on-surface-variant mb-2 ml-1">Password</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-[#F97066] transition-colors" data-icon="lock">lock</span>
+<input class="w-full bg-white/50 border border-black/5 rounded-2xl py-4 pl-12 pr-6 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-[#F97066]/20
+focus:border-[#F97066]/40 focus:bg-white transition-all outline-none" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<button
+class="w-full py-4 rounded-full
+text-white font-semibold
+bg-gradient-to-r
+from-[#F97066]
+to-[#FB923C]
+transition-all duration-300
+hover:scale-[1.02]
+hover:shadow-lg
+hover:shadow-[#F97066]/20"
+type="submit">
+    Login
+</button>
+</div>
+</form>
+<a
+href="/"
+class="block text-center text-sm mt-4 text-slate-500 hover:text-[#F97066]">
+
+Kembali ke Beranda
+
+</a>
+</div>
+
+<footer class="mt-12 text-center">
+
+  <p class="text-sm text-on-surface-variant/50">
+    © 2026 Acne Insight — CNN-based Acne Classification System
+  </p>
+
+</footer>
+</main>
+</body></html>

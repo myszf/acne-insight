@@ -1,0 +1,43 @@
+{
+  "class_names": [
+    "Blackheads",
+    "Cyst",
+    "Papules",
+    "Pustules",
+    "Whiteheads"
+  ],
+  "distribution": {
+    "train": {
+      "Blackheads": 735,
+      "Cyst": 645,
+      "Papules": 621,
+      "Pustules": 584,
+      "Whiteheads": 481
+    },
+    "valid": {
+      "Blackheads": 240,
+      "Cyst": 206,
+      "Papules": 209,
+      "Pustules": 217,
+      "Whiteheads": 56
+    },
+    "test": {
+      "Blackheads": 265,
+      "Cyst": 189,
+      "Papules": 202,
+      "Pustules": 205,
+      "Whiteheads": 66
+    }
+  },
+  "totals": {
+    "train": 3066,
+    "valid": 928,
+    "test": 927
+  },
+  "batches": {
+    "train": 96,
+    "valid": 29,
+    "test": 29
+  },
+  "timestamp_utc": "2026-05-23T17:33:25.157576+00:00"
+}

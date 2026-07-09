@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-05-23T17:38:18.429461+00:00",
+  "artifacts": {
+    "final_model_keras": {
+      "path": "models/efficientnet_acne_final.keras",
+      "exists": true
+    },
+    "final_model_h5": {
+      "path": "models/efficientnet_acne_final.h5",
+      "exists": true
+    },
+    "best_checkpoint": {
+      "path": "models/best_efficientnet_acne.keras",
+      "exists": true
+    },
+    "architecture_json": {
+      "path": "models/model_architecture.json",
+      "exists": true
+    },
+    "training_history_json": {
+      "path": "metrics/training_history.json",
+      "exists": true
+    }
+  }
+}

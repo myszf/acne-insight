@@ -1,0 +1,10 @@
+{
+  "layers": [
+    {
+      "type": "Resizing",
+      "height": 224,
+      "width": 224
+    }
+  ],
+  "preprocessing": "tf.keras.applications.efficientnet.preprocess_input"
+}

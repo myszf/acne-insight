@@ -1,0 +1,21 @@
+{
+  "model_name": "EfficientNetB1",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "num_classes": 5,
+  "batch_size": 32,
+  "epochs": 30,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "loss": "categorical_crossentropy",
+  "metrics": [
+    "accuracy",
+    "Precision",
+    "Recall"
+  ],
+  "seed": 42,
+  "timestamp_utc": "2026-05-23T17:33:25.155112+00:00"
+}

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<script>
+(function () {
+  try {
+    var savedTheme = localStorage.getItem("acne-insight-theme");
+    var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+
+    var theme =
+      savedTheme === "light" || savedTheme === "dark"
+        ? savedTheme
+        : prefersLight ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (_error) {}
+})();
+</script>
+
+<title>Acne Insight | Admin Dashboard</title>
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🔬</text></svg>" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+</head>
+<body class="font-body-md overflow-x-hidden antialiased dark:bg-slate-900 dark:text-white">
+
+<!-- TopNavBar -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="logo">
+    <div class="logo-icon">
+        <svg width="20" height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v2"/>
+            <path d="M12 21v2"/>
+            <path d="M4.22 4.22l1.42 1.42"/>
+            <path d="M18.36 18.36l1.42 1.42"/>
+            <path d="M1 12h2"/>
+            <path d="M21 12h2"/>
+            <path d="M4.22 19.78l1.42-1.42"/>
+            <path d="M18.36 5.64l1.42-1.42"/>
+            </svg>
+    </div>
+    Acne Insight
+    </a>
+
+    
+    <div class="nav-actions"></div>
+    <ul class="nav-links">
+
+        <li>
+          <a href="#pipeline" class="active">
+            Pipeline
+          </a>
+        </li>
+
+        <li>
+          <a href="#analytics">
+            Analytics
+          </a>
+        </li>
+
+        <li>
+          <a href="#testing">
+            Testing
+          </a>
+        </li>
+
+        <li>
+          <a href="#history">
+            History
+          </a>
+        </li>
+
+      </ul>
+
+        <a href="/login" class="admin-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M6 20c1.5-3 4-5 6-5s4.5 2 6 5"/>
+        </svg>
+        </a>
+
+    </div>
+
+  </div>
+</header>
+
+<!-- Main Content Centered -->
+<main class="max-w-6xl mx-auto pb-24 px-12 pt-32">
+
+<!-- MODEL TRAINING PIPELINE -->
+ <section id="pipeline" class="glass-panel rounded-3xl p-5 mb-6">
+
+    <div
+        class="inline-flex items-center px-4 py-1 rounded-full
+        bg-[#F97066]/10 text-[#F97066]
+        text-xs font-semibold mb-3">
+
+        AI Pipeline
+
+    </div>
+    
+    <h2 class="font-display-lg text-3xl text-on-surface dark:text-white mb-3">
+        Model Training Pipeline
+    </h2>
+
+    <p class="text-on-surface/70 dark:text-white/70 mb-8">
+        Visualisasi tahapan pembentukan model CNN menggunakan arsitektur EfficientNetB1 dengan metode transfer learning untuk klasifikasi jenis jerawat.
+    </p>
+
+<div class="space-y-5">
+
+    <div class="rounded-2xl border border-outline border-l-4 border-l-[#F97066] p-5 bg-white dark:bg-slate-800">
+        <h4 class="font-display-lg text-lg text-on-surface dark:text-white flex items-center gap-2">
+
+        <span class="material-symbols-outlined text-[#F97066]">
+            code
+        </span>
+
+        Import Library
+
+        </h4>
+
+        <p class="font-body-md text-on-surface-variant dark:text-white/60 mt-2">
+            Memuat library yang digunakan untuk pengolahan citra dan pelatihan model CNN.
+        </p>
+
+        <div class="flex gap-2 mt-3 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 dark:bg-white/10">TensorFlow</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 dark:bg-white/10">Keras</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 dark:bg-white/10">OpenCV</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10">NumPy</span>
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-outline dark:border-white/10 border-l-4 border-l-[#2DD4BF] p-5 bg-white dark:bg-slate-800">
+        <h4 class="font-display-lg text-lg text-on-surface dark:text-white flex items-center gap-2">
+
+        <span class="material-symbols-outlined text-[#2DD4BF]">
+            dataset
+        </span>
+
+        Load Dataset
+
+        </h4>
+
+        <p class="font-body-md text-on-surface-variant dark:text-white/60 mt-2">
+            Dataset citra jerawat dimuat dan dikelompokkan ke dalam lima kelas untuk proses pelatihan.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 mt-4">
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">
+                    Total Image
+                </div>
+
+                <div class="font-display-lg text-xl text-on-surface dark:text-white">
+                    {{ total_samples }}
+                </div>
+            </div>
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">
+                    Classes
+                </div>
+
+                <div class="font-display-lg text-xl">
+                    5
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-l-4 border-l-[#60A5FA] p-5 bg-white dark:bg-slate-800">
+        <h4 class="font-display-lg text-lg text-on-surface dark:text-white flex items-center gap-2">
+
+        <span class="material-symbols-outlined text-[#60A5FA]">
+            image
+        </span>
+
+        Preprocessing
+
+        </h4>
+
+        <p class="font-body-md text-on-surface-variant dark:text-white/60 mt-2">
+            Seluruh citra diubah menjadi ukuran 224×224 piksel dan dinormalisasi
+            agar sesuai dengan input EfficientNetB1.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 mt-4">
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Resize</div>
+                <div class="font-display-lg text-xl">224 × 224</div>
+            </div>
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Normalization</div>
+                <div class="font-medium">
+    EfficientNetB1
+</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-l-4 border-l-[#A78BFA] p-5 bg-white dark:bg-slate-800">
+        <h4 class="font-display-lg text-lg text-on-surface dark:text-white flex items-center gap-2">
+
+        <span class="material-symbols-outlined text-[#A78BFA]">
+            psychology
+        </span>
+
+        CNN Training
+
+        </h4>
+
+        <p class="font-body-md text-on-surface-variant dark:text-white/60 mt-2">
+            Model EfficientNetB1 dilatih menggunakan metode transfer learning
+            untuk mengenali pola setiap jenis jerawat.
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Architecture</div>
+                <div class="font-display-lg text-lg">EfficientNetB1</div>
+            </div>
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Method</div>
+                <div class="font-medium">Transfer Learning</div>
+            </div>
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Epoch</div>
+                <div class="font-display-lg text-xl">{{ epoch }}</div>
+            </div>
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Learning Rate</div>
+                <div class="font-display-lg text-xl">0.001</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-l-4 border-l-[#FBBF24] p-5 bg-white dark:bg-slate-800">
+        <h4 class="font-display-lg text-lg text-on-surface dark:text-white flex items-center gap-2">
+
+        <span class="material-symbols-outlined text-[#FBBF24]">
+            analytics
+        </span>
+
+        Model Evaluation
+
+        </h4>
+
+        <p class="font-body-md text-on-surface-variant dark:text-white/60 mt-2">
+            Performa model dievaluasi menggunakan data validasi untuk
+            mengukur kemampuan klasifikasi.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 mt-4">
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Training Accuracy</div>
+                <div class="font-display-lg text-xl">{{ train_acc }}%</div>
+            </div>
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Validation Accuracy</div>
+                <div class="font-display-lg text-xl">{{ val_acc }}%</div>
+            </div>
+
+            <div>
+                <div class="text-gray-500 dark:text-white/60">Loss</div>
+                <div class="font-display-lg text-xl">{{ loss }}</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="rounded-2xl border border-l-4 border-l-[#10B981] p-5 bg-white dark:bg-slate-800">
+        <h4 class="font-display-lg text-lg text-on-surface dark:text-white flex items-center gap-2">
+
+        <span class="material-symbols-outlined text-[#10B981]">
+            task_alt
+        </span>
+
+        Model Ready
+
+        </h4>
+
+        <p class="font-body-md text-on-surface-variant dark:text-white/60 mt-2">
+            Model yang telah selesai dilatih disimpan dalam format .keras
+            dan digunakan pada website untuk proses klasifikasi jerawat.
+        </p>
+
+        <div class="mt-4">
+            <span class="font-display-lg px-3 py-2 rounded-full bg-green-100 text-green-700">
+                efficientnet_acne_final.keras
+            </span>
+
+            <div class="mt-3">
+              <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm">
+                  Status: Ready
+              </span>
+            </div>
+
+            <!-- <div class="mt-3"></div>
+                <a href="/download-model"
+                    class="inline-flex items-center gap-2
+                        px-3 py-2
+                        rounded-full
+                        text-sm
+                        text-white font-medium
+                        bg-gradient-to-r from-[#F97066] to-[#FB923C]
+                        transition-all duration-300">
+
+                    <span class="material-symbols-outlined text-base">
+                        download
+                    </span>
+
+                    Download Model
+                </a>
+            </div> -->
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- Class Distribution -->
+<div id="analytics" class="glass-panel p-6 rounded-3xl mb-12">
+
+<div
+    class="inline-flex items-center px-4 py-1 rounded-full
+    bg-[#2DD4BF]/10 text-[#2DD4BF]
+    text-xs font-semibold mb-3">
+
+    Analytics
+
+</div>
+
+    <h3 class="font-display-lg text-3xl text-on-surface dark:text-white mb-6">
+        Class Distribution
+    </h3> 
+
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+
+  {% for class_name, percentage in class_percentages.items() %}
+
+  <div>
+
+      <div class="flex justify-between text-sm font-medium text-on-surface-variant dark:text-white/60 mb-2">
+
+        <span>{{ class_name }}</span>
+
+        <span class="font-semibold text-on-surface dark:text-white">
+            {{ percentage }}%
+        </span>
+
+      </div>
+
+      <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+
+        <div
+        class="h-full bg-[#2DD4BF] rounded-full"
+        style="width: {{ percentage }}%;">
+        </div>
+
+      </div>
+
+  </div>
+
+  {% endfor %}
+
+  </div>
+
+</div>
+
+<!-- Metrics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-10 mb-12">
+
+<div class="glass-panel p-6 rounded-3xl flex flex-col justify-between">
+
+<div class="flex items-center justify-between">
+    <span class="font-label-caps text-on-surface-variant dark:text-white/60" dark:text-white/60 text-[10px]">
+        Total Samples
+    </span>
+
+    <span class="material-symbols-outlined text-[#F97066]">
+        database
+    </span>
+</div>
+
+<span class="font-display-lg text-3xl text-on-surface dark:text-white mt-2">
+    {{total_samples}}
+</span>
+
+<div class="w-full h-1 bg-surface-variant rounded-full mt-4 overflow-hidden">
+    <div class="h-full bg-primary/40 w-full"></div>
+</div>
+
+</div>
+
+
+<div class="glass-panel p-6 rounded-3xl flex flex-col justify-between">
+
+<div class="flex items-center justify-between">
+    <span class="font-label-caps text-on-surface-variant dark:text-white/60" dark:text-white/60 text-[10px]">
+        Training Accuracy
+    </span>
+
+    <span class="material-symbols-outlined text-[#2DD4BF]">
+        trending_up
+    </span>
+</div>
+
+<span class="font-display-lg text-3xl text-on-surface dark:text-white mt-2">
+    {{ train_acc }}%
+</span>
+
+<div class="w-full h-1 bg-surface-variant rounded-full mt-4 overflow-hidden">
+    <div class="h-full bg-secondary/40"
+        style="width: {{ train_acc }}%">
+    </div>
+</div>
+
+</div>
+
+
+<div class="glass-panel p-6 rounded-3xl flex flex-col justify-between">
+
+<div class="flex items-center justify-between">
+    <span class="font-label-caps text-on-surface-variant dark:text-white/60" dark:text-white/60 text-[10px]">
+        Validation Accuracy
+    </span>
+
+    <span class="material-symbols-outlined text-[#A78BFA]">
+        verified
+    </span>
+</div>
+
+<span class="font-display-lg text-3xl text-on-surface dark:text-white mt-2">
+    {{ val_acc }}%
+</span>
+
+<div class="w-full h-1 bg-surface-variant rounded-full mt-4 overflow-hidden">
+    <div class="h-full bg-tertiary/40"
+        style="width: {{ val_acc }}%">
+    </div>
+</div>
+
+</div>
+
+
+<div class="glass-panel p-6 rounded-3xl flex flex-col justify-between">
+
+<div class="flex items-center justify-between">
+    <span class="font-label-caps text-on-surface-variant dark:text-white/60" dark:text-white/60 text-[10px]">
+        Current Epoch
+    </span>
+
+    <span class="material-symbols-outlined text-slate-400">
+        schedule
+    </span>
+</div>
+
+<span class="font-display-lg text-3xl text-on-surface dark:text-white mt-2">
+    {{ epoch }}
+    <span class="text-sm font-normal text-on-surface-variant dark:text-white/50">
+        /30
+    </span>
+</span>
+
+<div class="w-full h-1 bg-surface-variant rounded-full mt-4 overflow-hidden">
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTING MODEL -->
+<div id="testing" class="glass-panel p-8 rounded-3xl mb-12">
+
+    <div
+    class="inline-flex items-center px-4 py-1 rounded-full
+    bg-[#A78BFA]/10 text-[#A78BFA]
+    text-xs font-semibold mb-3">
+
+        AI Testing
+
+    </div>
+
+    <div class="mb-8">
+
+        <h3 class="font-display-lg text-3xl text-on-surface">
+            AI Model Testing
+        </h3>
+
+        <p class="text-on-surface/70 mt-2">
+            Upload citra jerawat untuk menguji performa model EfficientNetB1 secara langsung.
+        </p>
+
+    </div>
+
+<div class="grid md:grid-cols-2 gap-6 items-stretch">
+
+    <!-- LEFT -->
+
+    <div class="space-y-5">
+
+        <input
+            type="file"
+            id="test-image-input"
+            accept="image/*"
+            class="hidden">
+
+        <label
+            for="test-image-input"
+            id="upload-zone"
+            class="relative w-full h-72 rounded-3xl border-2 border-dashed border-[#F97066]/30
+                bg-[#F97066]/5
+                flex flex-col items-center justify-center
+                cursor-pointer transition-all duration-300
+                hover:border-[#F97066]
+                hover:bg-[#F97066]/10">
+
+            <span
+                class="material-symbols-outlined
+                    text-6xl text-[#F97066] mb-4">
+                cloud_upload
+            </span>
+
+            <h4 class="font-semibold text-lg text-on-surface">
+                Drag & Drop Image Here
+            </h4>
+
+            <p class="text-sm text-on-surface/60 mt-1">
+                atau klik untuk memilih gambar
+            </p>
+
+            <p class="text-xs text-on-surface/40 mt-3">
+                JPG, PNG, JPEG • Maks 5 MB
+            </p>
+
+            <img
+                id="preview-img"
+                class="hidden absolute inset-0
+                    w-full h-full
+                    object-contain
+                    rounded-3xl">
+
+            <div
+                id="preview-overlay"
+                class="hidden absolute inset-x-0 bottom-0
+                    bg-black/50 text-white
+                    px-4 py-3">
+
+                <span class="text-sm font-medium">
+                    Ganti Foto
+                </span>
+
+            </div>
+
+        </label>
+
+        <button
+            id="run-testing-btn"
+            class="w-full h-14 rounded-full text-white font-semibold
+                   bg-gradient-to-r from-[#F97066] to-[#FB923C]
+                   transition-all duration-300">
+
+            <span class="flex items-center justify-center gap-2">
+
+                <span class="material-symbols-outlined text-[20px]">
+                    psychology
+                </span>
+
+                Start Testing
+
+            </span>
+
+        </button>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="space-y-4">
+
+        <!-- Prediction Result -->
+
+        <div class="glass-panel rounded-2xl p-5 min-h-[120px] border border-slate-200">
+
+            <p class="text-xs uppercase tracking-wider flex items-center gap-2">
+
+                <span class="material-symbols-outlined text-sm">
+                    psychology
+                </span>
+
+                Prediction Result
+
+            </p>
+
+            <h4
+                id="prediction-result"
+                class="mt-3 font-display-lg text-4xl text-on-surface dark:text-white">
+
+                -
+
+            </h4>
+
+        </div>
+
+        <!-- Confidence -->
+
+        <div class="glass-panel rounded-2xl p-5 border border-slate-200 dark:border-white/10">
+
+            <div class="flex justify-between mb-3">
+
+                <span class="text-xs uppercase tracking-wider flex items-center gap-2">
+
+                    <span class="material-symbols-outlined text-sm">
+                        verified
+                    </span>
+
+                    Confidence Score
+
+                </span>
+
+                <span id="confidence-text">
+
+                    -
+
+                </span>
+
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10">
+
+                <div
+                    id="confidence-bar"
+                    class="h-2 rounded-full
+                           bg-gradient-to-r
+                           from-[#F97066]
+                           to-[#FB923C]"
+                    style="width:0%">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Top Predictions -->
+
+        <div class="glass-panel rounded-2xl p-5 border border-slate-200 dark:border-white/10">
+
+            <p class="text-xs uppercase tracking-wider mb-3 flex items-center gap-2">
+
+                <span class="material-symbols-outlined text-sm">
+                    leaderboard
+                </span>
+
+                Top 3 Predictions
+
+            </p>
+
+            <ul id="top-predictions" class="space-y-2">
+
+                <li class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5">
+                    -
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+</div>
+
+
+
+<!-- Prediction History -->
+<section id="history" class="glass-panel p-8 rounded-3xl mb-12">
+    <div
+    class="inline-flex items-center px-4 py-1 rounded-full
+    bg-[#A78BFA]/10 text-[#A78BFA]
+    text-xs font-semibold mb-3">
+
+    History
+
+    </div>
+
+    <div class="mb-8">
+
+        <h3 class="font-display-lg text-3xl text-on-surface">
+            Prediction History
+        </h3>
+
+        <p class="text-on-surface/70 mt-2">
+            Riwayat hasil klasifikasi citra jerawat yang telah diproses oleh model EfficientNetB1 beserta tingkat confidence dan waktu prediksi.
+        </p>
+
+    </div>
+    
+    <div class="max-h-[700px] overflow-y-auto pr-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        {% for item in histories %}
+
+        <div class="glass-panel rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
+
+            <img
+                src="{{ url_for('uploaded_file', filename=item.image) }}"
+                class="w-full h-48 object-contain bg-slate-100">
+
+            <div class="p-4">
+
+                <h4 class="font-bold text-lg dark:text-white">
+                    {{ item.prediction_result }}
+                </h4>
+
+                <p class="text-sm text-on-surface-variant dark:text-white/60">
+                    Confidence : {{ item.confidence_score }}%
+                </p>
+
+                <p class="text-xs mt-2 text-on-surface-variant dark:text-white/50">
+                    {{ item.prediction_date }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+</main>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-100 mt-16 py-6">
+  <div class="max-w-6xl mx-auto px-gutter text-center">
+
+    <p class="text-sm text-slate-400">
+      © 2026 Acne Insight — CNN Training Dashboard using EfficientNetB1 & TensorFlow
+    </p>
+
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

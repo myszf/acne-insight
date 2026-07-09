@@ -1,0 +1,18 @@
+{
+  "class_names": [
+    "Blackheads",
+    "Cyst",
+    "Papules",
+    "Pustules",
+    "Whiteheads"
+  ],
+  "class_indices": {
+    "Blackheads": 0,
+    "Cyst": 1,
+    "Papules": 2,
+    "Pustules": 3,
+    "Whiteheads": 4
+  },
+  "num_classes": 5,
+  "timestamp_utc": "2026-05-23T17:33:25.155015+00:00"
+}
