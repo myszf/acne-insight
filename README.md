@@ -134,10 +134,11 @@ acne-insight/
 ├── configs/
 ├── metrics/
 ├── models/
+├── notebooks/
+│   └── train.ipynb
 ├── uploads/
 ├── web/
 ├── app.py
-├── train.ipynb
 ├── acne_insight.db
 ├── requirements.txt
 ├── README.md
