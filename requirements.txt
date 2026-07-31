@@ -4,3 +4,4 @@ Pillow>=10.0
 tensorflow>=2.15
 protobuf>=5.28.0,<7
 Werkzeug>=3.0
+gunicorn
